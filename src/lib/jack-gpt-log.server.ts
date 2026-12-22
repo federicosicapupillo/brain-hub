@@ -53,7 +53,7 @@ export async function writeJackGptEventLog(
       action: data.event,
       message: data.event,
       severity: "info",
-      metadata: safe as Json,
+      metadata: safe as Exclude<Json, null>,
     });
     return { ok: true };
   } catch {

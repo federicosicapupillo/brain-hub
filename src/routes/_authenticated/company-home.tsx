@@ -91,7 +91,7 @@ function stepIcon(status: SimpleProgressStep["status"]) {
 
 function CompanyHomeRoute() {
   const { brain: brainParam } = useSearch({ from: "/_authenticated/company-home" });
-  const navigate = useNavigate({ from: "/_authenticated/company-home" });
+  const navigate = useNavigate({ from: "/company-home" });
 
   const { data: options } = useQuery({
     queryKey: ["company-home-options"],

@@ -49,7 +49,7 @@ export const Route = createFileRoute("/_authenticated/company-blueprint")({
       },
     ],
   }),
-  validateSearch: (s: Record<string, unknown>) => ({
+  validateSearch: (s: Record<string, unknown>): { brain?: string } => ({
     brain: typeof s.brain === "string" ? s.brain : undefined,
   }),
   component: CompanyBlueprintRoute,

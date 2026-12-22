@@ -37,7 +37,7 @@ import { fetchAll, createNode } from "@/lib/brains-api";
 import type { Brain } from "@/lib/demo-data";
 
 export const Route = createFileRoute("/_authenticated/archivio")({
-  validateSearch: (s: Record<string, unknown>) => ({
+  validateSearch: (s: Record<string, unknown>): { tool?: string } => ({
     tool: typeof s.tool === "string" ? s.tool : undefined,
   }),
   component: ArchivioPage,

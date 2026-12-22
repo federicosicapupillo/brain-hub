@@ -20,7 +20,7 @@ import { createManualSource, createUrlSource } from "@/lib/knowledge-api";
 import { createTask, createRoadmapItem, logAction, pushLiveEvent } from "@/lib/workspace-api";
 
 export const Route = createFileRoute("/_authenticated/importa/")({
-  validateSearch: (s: Record<string, unknown>) => ({
+  validateSearch: (s: Record<string, unknown>): { tool?: string; brain?: string } => ({
     tool: typeof s.tool === "string" ? s.tool : undefined,
     brain: typeof s.brain === "string" ? s.brain : undefined,
   }),

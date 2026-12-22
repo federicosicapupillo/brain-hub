@@ -47,7 +47,7 @@ export const Route = createFileRoute("/_authenticated/master-snapshot")({
       },
     ],
   }),
-  validateSearch: (s: Record<string, unknown>) => ({
+  validateSearch: (s: Record<string, unknown>): { draft?: string; brain?: string } => ({
     draft: typeof s.draft === "string" ? s.draft : undefined,
     brain: typeof s.brain === "string" ? s.brain : undefined,
   }),

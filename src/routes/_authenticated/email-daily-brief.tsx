@@ -49,7 +49,7 @@ export const Route = createFileRoute("/_authenticated/email-daily-brief")({
       },
     ],
   }),
-  validateSearch: (s: Record<string, unknown>) => ({
+  validateSearch: (s: Record<string, unknown>): { brain?: string } => ({
     brain: typeof s.brain === "string" ? s.brain : undefined,
   }),
   component: EmailDailyBriefRoute,

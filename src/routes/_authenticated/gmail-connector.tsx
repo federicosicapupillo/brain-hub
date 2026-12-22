@@ -55,7 +55,7 @@ export const Route = createFileRoute("/_authenticated/gmail-connector")({
       },
     ],
   }),
-  validateSearch: (s: Record<string, unknown>) => ({
+  validateSearch: (s: Record<string, unknown>): { brain?: string; oauth?: string; reason?: string; count?: string } => ({
     brain: typeof s.brain === "string" ? s.brain : undefined,
     oauth: typeof s.oauth === "string" ? s.oauth : undefined,
     reason: typeof s.reason === "string" ? s.reason : undefined,

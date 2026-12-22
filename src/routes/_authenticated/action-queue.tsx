@@ -126,7 +126,7 @@ export const Route = createFileRoute("/_authenticated/action-queue")({
       },
     ],
   }),
-  validateSearch: (search: Record<string, unknown>) => ({
+  validateSearch: (search: Record<string, unknown>): { brain?: string } => ({
     brain: typeof search.brain === "string" ? search.brain : undefined,
   }),
   component: ActionQueueRoute,
